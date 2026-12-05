@@ -15,3 +15,5 @@
 /home/ulasfe/Documents/studymind-ai/backend/StudyMind.Infrastructure/bin/Debug/net10.0/StudyMind.Domain.pdb
 /home/ulasfe/Documents/studymind-ai/backend/StudyMind.Infrastructure/obj/Debug/net10.0/StudyMind.Infrastructure.csproj.AssemblyReference.cache
 /home/ulasfe/Documents/studymind-ai/backend/StudyMind.Infrastructure/obj/Debug/net10.0/StudyMin.D386D0E4.Up2Date
+/home/ulasfe/Documents/studymind-ai/backend/StudyMind.Infrastructure/bin/Debug/net10.0/StudyMind.Infrastructure.runtimeconfig.json
+/home/ulasfe/Documents/studymind-ai/backend/StudyMind.Infrastructure/obj/Debug/net10.0/StudyMind.Infrastructure.genruntimeconfig.cache

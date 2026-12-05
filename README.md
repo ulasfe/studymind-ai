@@ -1,229 +1,263 @@
+# StudyMind AI
 
-# 🧠 StudyMind AI
+**An AI-powered learning assistant using RAG, LLMs, semantic search, and vector databases to transform course materials into interactive learning experiences.**
 
-### An AI-Powered Learning Assistant Using Retrieval-Augmented Generation (RAG)
+StudyMind AI is a personal software engineering project focused on building an intelligent learning platform that helps students understand, organize, and interact with their educational materials.
 
-StudyMind AI is a personal AI-powered learning assistant designed to help students understand, organize, and interact with their educational materials.
+The long-term goal is to allow students to upload lecture notes, PDFs, and presentations, ask questions about their materials, generate summaries and quizzes, and receive context-aware explanations powered by AI.
 
-The application aims to transform traditional course materials, such as PDF documents and PowerPoint presentations, into an interactive learning experience using Large Language Models (LLMs), semantic search, and Retrieval-Augmented Generation (RAG).
+> **Project status:** Backend foundation and initial document upload workflow implemented. AI and RAG capabilities are planned.
 
-Instead of manually searching through dozens of lecture documents, students will be able to ask questions and receive contextual answers based on their uploaded study materials.
+## Project Goals
 
-**The goal is simple: Make learning smarter, more accessible, and more efficient.**
+- Upload and organize educational materials.
+- Extract and process content from documents.
+- Search educational materials using semantic search.
+- Ask questions and receive context-aware AI answers.
+- Generate summaries, quizzes, and study materials.
+- Provide references to the original learning materials.
+- Support multilingual learning experiences.
 
----
+## Current Implementation
 
-## 🚀 Project Goals
+### Backend
 
-StudyMind AI aims to provide students with an intelligent learning environment where they can:
+- .NET 10 Web API.
+- Clean Architecture with four projects.
+- Document domain entity and lifecycle management.
+- Document upload endpoint.
+- PDF, PPT, and PPTX extension and content-type validation.
+- SHA-256 file hashing for duplicate-content detection.
+- Local document storage.
+- PostgreSQL database integration.
+- Entity Framework Core migrations.
+- Unique database index on document SHA-256 hashes.
+- Compensating file cleanup when metadata persistence fails.
+- Swagger UI for interactive API documentation.
 
-- Upload PDF and PowerPoint documents.
-- Organize documents by university course and lecture.
-- Ask questions about their course materials.
-- Receive AI-generated answers based on uploaded documents.
-- Search documents using semantic search.
-- Generate summaries of lectures.
-- Create practice questions and quizzes.
-- Prepare for examinations using AI assistance.
+### Current API Endpoint
 
----
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/api/documents` | Upload a document |
+| GET | `/api/health` | Health check |
 
-## 🏗️ Architecture
+Additional document management endpoints are planned.
 
-The project follows a modular architecture, separating application management from AI processing.
+## Architecture
 
-### Technology Stack
-
-| Component | Technology |
-|---|---|
-| Frontend | Angular 19 |
-| Backend API | ASP.NET Core |
-| AI Processing | Python |
-| LLM | OpenAI API / Local LLM |
-| Embeddings | Sentence Transformers |
-| Vector Database | Qdrant |
-| Relational Database | PostgreSQL |
-| Document Processing | PyMuPDF / python-pptx |
-| Hashing | SHA-256 |
-| Containerization | Docker |
-
-### High-Level Architecture
-
-```text
-                STUDENT
-                   |
-                   v
-             Angular 19
-                   |
-                   v
-            ASP.NET Core API
-                   |
-          +--------+--------+
-          |                 |
-          v                 v
-     PostgreSQL         Python AI Service
-                            |
-                   +--------+--------+
-                   |                 |
-                   v                 v
-              Embeddings       Document Processing
-                   |
-                   v
-                 Qdrant
-                   |
-                   v
-              Semantic Search
-                   |
-                   v
-                  LLM
-                   |
-                   v
-             AI-Generated Answer
-```
-
----
-
-## 🧠 How RAG Works
-
-StudyMind AI uses Retrieval-Augmented Generation (RAG) to provide answers based on user-uploaded educational materials.
-
-The planned workflow consists of the following steps:
-
-1. **Document Upload:** Students upload PDF or PowerPoint files.
-2. **Document Identification:** SHA-256 generates a fingerprint to identify identical files.
-3. **Text Extraction:** Text is extracted from uploaded documents.
-4. **Text Chunking:** Large documents are divided into smaller text segments.
-5. **Embedding Generation:** Text segments are converted into numerical vectors.
-6. **Vector Storage:** Embeddings are stored in Qdrant.
-7. **Semantic Search:** Relevant information is retrieved based on the user's question.
-8. **Context Preparation:** Retrieved information is added to the LLM prompt.
-9. **Answer Generation:** The LLM generates a contextual response.
-
-The objective is to provide answers grounded in educational materials rather than relying only on the LLM's general knowledge.
-
----
-
-## 📂 Planned Project Structure
+The backend follows Clean Architecture principles and uses a modular monolith approach.
 
 ```text
 studymind-ai/
 │
 ├── frontend/
-│   └── StudyMind.Web/             # Angular application
+│   └── StudyMind.Web/
 │
 ├── backend/
-│   └── StudyMind.Api/             # ASP.NET Core Web API
+│   ├── StudyMind.Api/
+│   ├── StudyMind.Application/
+│   ├── StudyMind.Domain/
+│   ├── StudyMind.Infrastructure/
+│   └── StudyMind.sln
 │
 ├── ai-service/
-│   ├── document_processing/       # PDF and PPTX extraction
-│   ├── embeddings/                # Embedding generation
-│   ├── retrieval/                 # Semantic search and retrieval
-│   └── main.py                    # AI service entry point
+│   ├── document_processing/
+│   ├── embeddings/
+│   ├── retrieval/
+│   └── main.py
 │
 ├── infrastructure/
-│   └── docker-compose.yml         # Infrastructure configuration
+│   └── docker-compose.yml
 │
 ├── docs/
-│   └── architecture.md            # Architecture documentation
+│   └── architecture.md
 │
-├── README.md
-└── .gitignore
+└── README.md
 ```
 
+### Backend Layer Responsibilities
+
+| Project | Responsibility |
+|---|---|
+| StudyMind.Api | HTTP endpoints and application entry point |
+| StudyMind.Application | Use cases, commands, and abstractions |
+| StudyMind.Domain | Core business entities and rules |
+| StudyMind.Infrastructure | Database, storage, and external implementations |
+
+The Python AI service will be developed separately from the .NET backend.
+
+## Technology Stack
+
+| Component | Technology |
+|---|---|
+| Backend | C#, ASP.NET Core 10 |
+| Architecture | Clean Architecture, Modular Monolith |
+| ORM | Entity Framework Core 10 |
+| Database | PostgreSQL 17 |
+| API Documentation | OpenAPI, Swagger UI |
+| File Hashing | SHA-256 |
+| Frontend (planned) | Angular |
+| AI Service (planned) | Python, FastAPI |
+| Embeddings (planned) | Sentence Transformers |
+| Vector Database (planned) | Qdrant |
+| LLM Integration (planned) | OpenAI API / local LLM |
+| Containerization (planned) | Docker |
+
+## Getting Started
+
+### Prerequisites
+
+- .NET 10 SDK
+- PostgreSQL 17 or compatible PostgreSQL version
+- Entity Framework Core CLI
+- Git
+
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/ulasfe/studymind-ai.git
+
+cd studymind-ai/backend
+```
+
+### 2. Configure PostgreSQL
+
+Create a PostgreSQL database and dedicated application user.
+
+Example:
+
+```sql
+CREATE USER studymind_user WITH PASSWORD 'YOUR_PASSWORD';
+
+CREATE DATABASE studymind OWNER studymind_user;
+```
+
+### 3. Configure .NET User Secrets
+
+Initialize User Secrets:
+
+```bash
+dotnet user-secrets init --project StudyMind.Api
+```
+
+Configure the database connection:
+
+```bash
+dotnet user-secrets set \
+  "ConnectionStrings:DefaultConnection" \
+  "Host=localhost;Port=5432;Database=studymind;Username=studymind_user;Password=YOUR_PASSWORD" \
+  --project StudyMind.Api
+```
+
+Never commit database credentials to source control.
+
+### 4. Install Entity Framework Core CLI
+
+```bash
+dotnet tool install --global dotnet-ef --version 10.0.15
+```
+
+### 5. Apply Database Migrations
+
+```bash
+dotnet ef database update \
+  --project StudyMind.Infrastructure \
+  --startup-project StudyMind.Api
+```
+
+### 6. Build the Solution
+
+```bash
+dotnet build StudyMind.sln
+```
+
+### 7. Run the API
+
+```bash
+dotnet run --project StudyMind.Api
+```
+
+The API will be available at the local address displayed in the terminal.
+
+### 8. Open Swagger UI
+
+When running in the Development environment, open:
+
+```text
+http://localhost:5105/swagger
+```
+
+Adjust the port if your application uses a different address.
+
+## Document Upload Example
+
+Upload a PDF using cURL:
+
+```bash
+curl -X POST http://localhost:5105/api/documents \
+  -F "file=@/path/to/your/document.pdf"
+```
+
+The API validates the uploaded file, calculates its SHA-256 hash, checks for duplicate content, stores the file, and persists its metadata in PostgreSQL.
+
+## Development Roadmap
+
+### Backend Development
+- [x] Establish .NET Clean Architecture structure.
+- [x] Implement Document domain entity.
+- [x] Implement SHA-256 file hashing.
+- [x] Implement local document storage.
+- [x] Implement document upload handler.
+- [x] Integrate PostgreSQL and Entity Framework Core.
+- [x] Create initial database migration.
+- [x] Implement document upload API.
+- [x] Integrate Swagger UI.
+- [ ] Implement document listing.
+- [ ] Implement document details retrieval.
+- [ ] Implement document deletion.
+- [ ] Improve duplicate-upload handling.
+- [ ] Add automated unit and integration tests.
+
+### AI Service
+- [ ] Establish Python FastAPI service.
+- [ ] Implement PDF and PowerPoint text extraction.
+- [ ] Implement document chunking.
+- [ ] Generate embeddings.
+- [ ] Integrate Qdrant.
+- [ ] Implement semantic retrieval.
+- [ ] Integrate an LLM.
+- [ ] Implement RAG-based question answering.
+
+### Frontend
+- [ ] Build Angular application.
+- [ ] Implement dashboard.
+- [ ] Implement course and document management.
+- [ ] Build AI chat interface.
+- [ ] Display source references.
+- [ ] Implement quiz and study tools.
+
+### Infrastructure and Deployment
+- [ ] Docker Compose configuration.
+- [ ] Authentication and authorization.
+- [ ] CI/CD pipeline.
+- [ ] Automated testing.
+- [ ] Cloud deployment.
+
+## Project Philosophy
+
+StudyMind AI is being developed incrementally, with an emphasis on understanding architectural decisions, maintainability, separation of concerns, and practical AI integration.
+
+The goal is not simply to integrate an LLM into an application, but to build a complete learning platform around reliable document processing, retrieval, and intelligent learning workflows.
+
+## Author
+
+**Ulaş Demir**
+
+Full-Stack .NET Developer | AI Applications Master's Student
+
+GitHub: [@ulasfe](https://github.com/ulasfe)
+
 ---
 
-## 🔐 Document Processing and Data Integrity
-
-StudyMind AI plans to use SHA-256 hashing for document identification.
-
-This will help the application:
-
-- Detect identical uploaded files.
-- Avoid unnecessary document processing.
-- Identify changes in document content.
-- Maintain document integrity.
-
-SHA-256 will be used for hashing, not encryption.
-
----
-
-## 🛠️ Development Roadmap
-
-The project is currently in its initial development stage.
-
-- [x] Project concept and technology selection
-- [x] GitHub repository initialization
-- [ ] Initial solution structure
-- [ ] ASP.NET Core Web API setup
-- [ ] Python AI service setup
-- [ ] PDF document processing
-- [ ] PowerPoint document processing
-- [ ] SHA-256 document fingerprinting
-- [ ] Text chunking
-- [ ] Embedding generation
-- [ ] Qdrant integration
-- [ ] Semantic search
-- [ ] RAG implementation
-- [ ] LLM integration
-- [ ] Angular frontend
-- [ ] AI-powered quizzes and summaries
-- [ ] Docker deployment
-
----
-
-## 🎯 Future Improvements
-
-Future development may include:
-
-- AI-powered study plans.
-- Personalized learning recommendations.
-- Automated examination preparation.
-- Multilingual explanations.
-- AI-powered learning agents.
-- Voice-based learning assistance.
-- Document-based question generation.
-
----
-
-## 👨‍💻 Development Philosophy
-
-This project is being developed as a practical exploration of Generative AI and modern software engineering.
-
-The main focus is on understanding the technologies behind AI applications, including:
-
-- Large Language Models (LLMs)
-- Retrieval-Augmented Generation (RAG)
-- Embeddings and Vector Databases
-- Semantic Search
-- Prompt Engineering
-- AI Application Architecture
-- Backend and Microservices Development
-
-The goal is not simply to integrate an AI API, but to understand how the complete system works.
-
----
-
-## 📌 Project Status
-
-**Status:** Initial Development
-
-New features, architecture decisions, technical challenges, and development progress will be documented throughout the project.
-
----
-
-## 🤝 Contributions
-
-Suggestions, ideas, and technical discussions are welcome.
-
-If you are interested in AI applications, Generative AI, or educational technology, feel free to explore the project.
-
----
-
-## 📄 License
-
-License: To be determined.
-
----
-
-**Built with curiosity, code, and a passion for learning.** 🚀
-
+*StudyMind AI — Turning learning materials into interactive learning experiences.*
