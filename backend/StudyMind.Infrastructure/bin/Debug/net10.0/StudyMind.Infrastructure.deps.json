@@ -1,0 +1,56 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "StudyMind.Infrastructure/1.0.0": {
+        "dependencies": {
+          "StudyMind.Application": "1.0.0",
+          "StudyMind.Domain": "1.0.0"
+        },
+        "runtime": {
+          "StudyMind.Infrastructure.dll": {}
+        }
+      },
+      "StudyMind.Application/1.0.0": {
+        "dependencies": {
+          "StudyMind.Domain": "1.0.0"
+        },
+        "runtime": {
+          "StudyMind.Application.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "StudyMind.Domain/1.0.0": {
+        "runtime": {
+          "StudyMind.Domain.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "StudyMind.Infrastructure/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "StudyMind.Application/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "StudyMind.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}
