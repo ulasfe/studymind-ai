@@ -9,18 +9,24 @@ namespace StudyMind.Application.Documents.Handlers;
 
 public sealed class UploadDocumentHandler
 {
+    private readonly IUnitOfWork _unitOfWork;
     private readonly IDocumentRepository _documentRepository;
     private readonly IDocumentStorage _documentStorage;
     private readonly IFileHashService _fileHashService;
+    private readonly IDocumentProcessingJobRepository _jobRepository;
 
     public UploadDocumentHandler(
+        IUnitOfWork unitOfWork,
         IDocumentRepository documentRepository,
         IDocumentStorage documentStorage,
-        IFileHashService fileHashService)
+        IFileHashService fileHashService,
+        IDocumentProcessingJobRepository jobRepository)
     {
+        _unitOfWork = unitOfWork;
         _documentRepository = documentRepository;
         _documentStorage = documentStorage;
         _fileHashService = fileHashService;
+        _jobRepository = jobRepository;
     }
 
     public async Task<Guid> HandleAsync(
@@ -59,6 +65,14 @@ public sealed class UploadDocumentHandler
             await _documentRepository.AddAsync(
                 document,
                 cancellationToken);
+
+            var job = new DocumentProcessingJob(document.Id);
+
+            await _jobRepository.AddAsync(
+                job,
+                cancellationToken);
+            
+            await _unitOfWork.SaveChangesAsync(cancellationToken);
 
             return document.Id;
         }

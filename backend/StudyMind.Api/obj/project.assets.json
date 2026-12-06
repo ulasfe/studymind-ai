@@ -782,7 +782,10 @@
         },
         "runtime": {
           "bin/placeholder/StudyMind.Infrastructure.dll": {}
-        }
+        },
+        "frameworkReferences": [
+          "Microsoft.AspNetCore.App"
+        ]
       }
     }
   },

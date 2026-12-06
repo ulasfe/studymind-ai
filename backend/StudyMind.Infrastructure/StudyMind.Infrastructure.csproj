@@ -1,6 +1,7 @@
 ﻿<Project Sdk="Microsoft.NET.Sdk">
 
   <ItemGroup>
+    <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <ProjectReference Include="..\StudyMind.Application\StudyMind.Application.csproj" />
     <ProjectReference Include="..\StudyMind.Domain\StudyMind.Domain.csproj" />
   </ItemGroup>

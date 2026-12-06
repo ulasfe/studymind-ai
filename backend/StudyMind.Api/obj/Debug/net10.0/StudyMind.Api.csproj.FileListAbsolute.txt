@@ -129,3 +129,5 @@
 /home/ulasfe/Documents/studymind-ai/backend/StudyMind.Api/bin/Debug/net10.0/Swashbuckle.AspNetCore.Swagger.dll
 /home/ulasfe/Documents/studymind-ai/backend/StudyMind.Api/bin/Debug/net10.0/Swashbuckle.AspNetCore.SwaggerGen.dll
 /home/ulasfe/Documents/studymind-ai/backend/StudyMind.Api/bin/Debug/net10.0/Swashbuckle.AspNetCore.SwaggerUI.dll
+/home/ulasfe/Documents/studymind-ai/backend/StudyMind.Api/bin/Debug/net10.0/StudyMind.Api.staticwebassets.runtime.json
+/home/ulasfe/Documents/studymind-ai/backend/StudyMind.Api/obj/Debug/net10.0/compressed/g8rkiv4tc5-{0}-dwe9rt6vbx-dwe9rt6vbx.gz

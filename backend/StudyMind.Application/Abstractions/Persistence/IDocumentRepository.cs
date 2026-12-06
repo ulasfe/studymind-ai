@@ -12,4 +12,14 @@ public interface IDocumentRepository
     Task AddAsync(
         Document document,
         CancellationToken cancellationToken);
+
+    Task<IReadOnlyList<Document>> GetAllAsync(
+        CancellationToken cancellationToken);
+
+    Task<Document?> GetByIdAsync(Guid id,
+        CancellationToken cancellationToken);
+
+        Task DeleteAsync(
+    Document document,
+    CancellationToken cancellationToken);
 }
