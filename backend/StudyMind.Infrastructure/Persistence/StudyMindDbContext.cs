@@ -14,6 +14,9 @@ public class StudyMindDbContext : DbContext
 
     public DbSet<Document> Documents => Set<Document>();
 
+    public DbSet<DocumentProcessingJob> DocumentProcessingJobs
+    => Set<DocumentProcessingJob>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
@@ -53,6 +56,32 @@ public class StudyMindDbContext : DbContext
 
             entity.Property(d => d.UploadedAt)
                 .IsRequired();
+        });
+
+        modelBuilder.Entity<DocumentProcessingJob>(entity =>
+        {
+            entity.ToTable("DocumentProcessingJobs");
+
+            entity.HasKey(job => job.Id);
+
+            entity.Property(job => job.Status)
+                .IsRequired()
+                .HasConversion<string>()
+                .HasMaxLength(30);
+
+            entity.Property(job => job.ErrorMessage)
+                .HasMaxLength(2000);
+
+            entity.HasIndex(job => new
+            {
+                job.Status,
+                job.CreatedAt
+            });
+
+            entity.HasOne<Document>()
+                .WithMany()
+                .HasForeignKey(job => job.DocumentId)
+                .OnDelete(DeleteBehavior.Cascade);
         });
     }
 }
