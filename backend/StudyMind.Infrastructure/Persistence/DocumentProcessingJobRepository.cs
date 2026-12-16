@@ -10,11 +10,13 @@ public class DocumentProcessingJobRepository
     : IDocumentProcessingJobRepository
 {
     private readonly StudyMindDbContext _dbContext;
+    private readonly IUnitOfWork _unitOfWork;
 
     public DocumentProcessingJobRepository(
-        StudyMindDbContext dbContext)
+        StudyMindDbContext dbContext, IUnitOfWork unitOfWork)
     {
         _dbContext = dbContext;
+        _unitOfWork = unitOfWork;
     }
 
     public async Task AddAsync(
@@ -25,8 +27,20 @@ public class DocumentProcessingJobRepository
             job,
             cancellationToken);
 
-        await _dbContext.SaveChangesAsync(cancellationToken);
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
     } 
+
+    public async Task<DocumentProcessingJob?> GetDocumentAsync(
+        Guid documentId,
+        CancellationToken cancellationToken)
+    {
+        return await _dbContext.DocumentProcessingJobs
+            .AsNoTracking()
+            .FirstOrDefaultAsync(
+                job => job.DocumentId == documentId,
+                cancellationToken);
+    }
+
     public async Task<DocumentProcessingJob?> ClaimNextPendingAsync(
     CancellationToken cancellationToken)
     {

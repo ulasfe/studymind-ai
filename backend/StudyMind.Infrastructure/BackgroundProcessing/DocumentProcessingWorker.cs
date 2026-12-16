@@ -26,15 +26,21 @@ public sealed class DocumentProcessingWorker : BackgroundService
 
         while (!stoppingToken.IsCancellationRequested)
         {
+            using var scope = _scopeFactory.CreateScope();
+
+            var jobRepository = scope.ServiceProvider
+                .GetRequiredService<IDocumentProcessingJobRepository>();
+
+            var job = await jobRepository.ClaimNextPendingAsync(
+                stoppingToken);
+            if (job is null)
+            {
+                return;
+            }
+
+            var document = await jobRepository.GetDocumentAsync(job.DocumentId, stoppingToken);
             try
             {
-                using var scope = _scopeFactory.CreateScope();
-
-                var jobRepository = scope.ServiceProvider
-                    .GetRequiredService<IDocumentProcessingJobRepository>();
-
-                var job = await jobRepository.ClaimNextPendingAsync(
-                    stoppingToken);
 
                 if (job is not null)
                 {
@@ -54,7 +60,10 @@ public sealed class DocumentProcessingWorker : BackgroundService
                 _logger.LogError(
                     exception,
                     "An error occurred while checking processing jobs.");
-                    
+
+                    job.MarkAsFailed(exception.Message);
+                    document?.MarkAsFailed(exception.Message);
+
             }
 
             await Task.Delay(
