@@ -7,7 +7,7 @@ public interface IDocumentProcessingJobRepository
     Task AddAsync(
         DocumentProcessingJob job,
         CancellationToken cancellationToken);
-    Task<DocumentProcessingJob?> GetNextPendingAsync(
+    Task<DocumentProcessingJob?> ClaimNextPendingAsync(
         CancellationToken cancellationToken);
-        
+
 }
