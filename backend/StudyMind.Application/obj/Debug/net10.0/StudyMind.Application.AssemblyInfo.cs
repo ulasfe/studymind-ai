@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("StudyMind.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e214472516beb69d0388bee6af48092729649be6bae071a96de807da269cd64b")]
 [assembly: System.Reflection.AssemblyProductAttribute("StudyMind.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("StudyMind.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

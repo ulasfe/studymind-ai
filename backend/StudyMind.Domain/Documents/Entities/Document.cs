@@ -45,9 +45,14 @@ public class Document
 
     public void MarkAsProcessing()
     {
+        if (Status != DocumentStatus.Uploaded)
+        {
+            throw new InvalidOperationException(
+                "Only uploaded documents can be processed.");
+        }
+
         Status = DocumentStatus.Processing;
     }
-
     public void MarkAsProcessed()
     {
         Status = DocumentStatus.Processed;

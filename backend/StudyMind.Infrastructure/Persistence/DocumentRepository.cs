@@ -2,16 +2,18 @@
 using Microsoft.EntityFrameworkCore;
 using StudyMind.Application.Abstractions.Persistence;
 using StudyMind.Domain.Documents.Entities;
-
+using StudyMind.Infrastructure.Persistence;
 namespace StudyMind.Infrastructure.Persistence;
 
 public class DocumentRepository : IDocumentRepository
 {
     private readonly StudyMindDbContext _dbContext;
+    private readonly IUnitOfWork _unitOfWork;
 
-    public DocumentRepository(StudyMindDbContext dbContext)
+    public DocumentRepository(StudyMindDbContext dbContext, IUnitOfWork unitOfWork)
     {
         _dbContext = dbContext;
+        _unitOfWork = unitOfWork;
     }
 
     public Task<bool> ExistsByHashAsync(
@@ -57,7 +59,7 @@ public class DocumentRepository : IDocumentRepository
     {
         _dbContext.Documents.Remove(document);
 
-        await _dbContext.SaveChangesAsync(cancellationToken);
+        await _unitOfWork.SaveChangesAsync(cancellationToken);
     }
 
 }
