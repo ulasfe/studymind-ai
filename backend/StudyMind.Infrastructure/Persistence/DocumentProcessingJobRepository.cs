@@ -1,8 +1,8 @@
-using StudyMind.Application.Abstractions.Persistence;
 using StudyMind.Domain.Documents.Entities;
 using Microsoft.EntityFrameworkCore;
 using StudyMind.Domain.Documents.Enums;
 using Microsoft.EntityFrameworkCore.Storage;
+using StudyMind.Application.Abstractions.Persistence;
 
 namespace StudyMind.Infrastructure.Persistence;
 
@@ -10,13 +10,9 @@ public class DocumentProcessingJobRepository
     : IDocumentProcessingJobRepository
 {
     private readonly StudyMindDbContext _dbContext;
-    private readonly IUnitOfWork _unitOfWork;
-
-    public DocumentProcessingJobRepository(
-        StudyMindDbContext dbContext, IUnitOfWork unitOfWork)
+    public DocumentProcessingJobRepository(StudyMindDbContext dbContext)
     {
         _dbContext = dbContext;
-        _unitOfWork = unitOfWork;
     }
 
     public async Task AddAsync(
@@ -27,7 +23,6 @@ public class DocumentProcessingJobRepository
             job,
             cancellationToken);
 
-        await _unitOfWork.SaveChangesAsync(cancellationToken);
     } 
 
     public async Task<DocumentProcessingJob?> GetDocumentAsync(
