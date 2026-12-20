@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("StudyMind.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+e9bf36314cf90f1719a3da7186507b3f9202784ee878551929b6319ec2ab0928")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+7be97fee7da198b1646403ac7dbcc08effded84d3854a231007333eba949685c")]
 [assembly: System.Reflection.AssemblyProductAttribute("StudyMind.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("StudyMind.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

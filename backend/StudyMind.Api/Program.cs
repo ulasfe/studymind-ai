@@ -9,9 +9,29 @@ using StudyMind.Application.Documents.Handlers;
 using StudyMind.Infrastructure.BackgroundProcessing;
 
 using Microsoft.EntityFrameworkCore;
+using Serilog;
 
 
 var builder = WebApplication.CreateBuilder(args);
+
+builder.Services.AddSerilog((_, loggerConfiguration) =>
+    loggerConfiguration
+        .MinimumLevel.Information()
+        .MinimumLevel.Override("Microsoft.AspNetCore", Serilog.Events.LogEventLevel.Warning)
+        .Enrich.FromLogContext()
+        .WriteTo.Console()
+        .WriteTo.File(
+            path: Path.Combine(
+                builder.Environment.ContentRootPath,
+                "logs",
+                "studymind-.log"),
+            rollingInterval: RollingInterval.Day,
+            retainedFileCountLimit: null,
+            retainedFileTimeLimit: TimeSpan.FromDays(7),
+            fileSizeLimitBytes: 10 * 1024 * 1024,
+            rollOnFileSizeLimit: true,
+            restrictedToMinimumLevel: Serilog.Events.LogEventLevel.Warning,
+            outputTemplate: "{Timestamp:yyyy-MM-dd HH:mm:ss.fff zzz} [{Level:u3}] {SourceContext} {Message:lj}{NewLine}{Exception}"));
 
 
 builder.Services.AddDbContext<StudyMindDbContext>(options =>
