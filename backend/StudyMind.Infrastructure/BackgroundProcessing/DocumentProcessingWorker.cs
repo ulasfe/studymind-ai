@@ -12,7 +12,7 @@ public sealed class DocumentProcessingWorker : BackgroundService
     private readonly IServiceScopeFactory _scopeFactory;
 
     private readonly IUnitOfWork _unitOfWork;
- 
+
     public DocumentProcessingWorker(
         ILogger<DocumentProcessingWorker> logger,
         IServiceScopeFactory scopeFactory,
@@ -24,37 +24,38 @@ public sealed class DocumentProcessingWorker : BackgroundService
     }
 
     protected override async Task ExecuteAsync(
-        CancellationToken stoppingToken)
+    CancellationToken stoppingToken)
     {
-        _logger.LogInformation(
-            "Document processing worker started.");
+        _logger.LogInformation("Document processing worker started.");
 
         while (!stoppingToken.IsCancellationRequested)
         {
-            using var scope = _scopeFactory.CreateScope();
-
-            var jobRepository = scope.ServiceProvider
-                .GetRequiredService<IDocumentProcessingJobRepository>();
-
-            var job = await jobRepository.ClaimNextPendingAsync(
-                stoppingToken);
-            if (job is null)
-            {
-                await Task.Delay(TimeSpan.FromSeconds(10), stoppingToken);
-                continue;
-            }
-
-            var document = await jobRepository.GetDocumentAsync(job.DocumentId, stoppingToken);
             try
             {
+                using var scope = _scopeFactory.CreateScope();
 
-                if (job is not null)
+                var jobRepository = scope.ServiceProvider
+                    .GetRequiredService<IDocumentProcessingJobRepository>();
+
+                var job = await jobRepository.ClaimNextPendingAsync(
+                    stoppingToken);
+
+                if (job is null)
                 {
-                    _logger.LogInformation(
-                       "Claimed processing job {JobId} for document {DocumentId}",
-                        job.Id,
-                        job.DocumentId);
+                    await Task.Delay(
+                        TimeSpan.FromSeconds(10),
+                        stoppingToken);
+
+                    continue;
                 }
+
+                _logger.LogInformation(
+                    "Claimed processing job {JobId} for document {DocumentId}",
+                    job.Id,
+                    job.DocumentId);
+
+                // 6. maddede eklenecek:
+                // await processingService.ProcessAsync(job.DocumentId, stoppingToken);
             }
             catch (OperationCanceledException)
                 when (stoppingToken.IsCancellationRequested)
@@ -63,15 +64,24 @@ public sealed class DocumentProcessingWorker : BackgroundService
             }
             catch (Exception exception)
             {
-                job.MarkAsFailed(exception.Message);
-                document?.MarkAsFailed();
+                _logger.LogError(
+                    exception,
+                    "The document processing worker encountered an error.");
 
-                await _unitOfWork.SaveChangesAsync(stoppingToken);
+                try
+                {
+                    await Task.Delay(
+                        TimeSpan.FromSeconds(10),
+                        stoppingToken);
+                }
+                catch (OperationCanceledException)
+                    when (stoppingToken.IsCancellationRequested)
+                {
+                    break;
+                }
             }
-
-            await Task.Delay(
-                TimeSpan.FromSeconds(10),
-                stoppingToken);
         }
+
+        _logger.LogInformation("Document processing worker stopped.");
     }
 }
