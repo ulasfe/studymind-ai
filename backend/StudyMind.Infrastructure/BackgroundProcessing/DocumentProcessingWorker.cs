@@ -2,6 +2,7 @@ using Microsoft.Extensions.Hosting;
 using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.DependencyInjection;
 using StudyMind.Application.Abstractions.Persistence;
+using StudyMind.Infrastructure.Persistence;
 
 namespace StudyMind.Infrastructure.BackgroundProcessing;
 
@@ -10,12 +11,16 @@ public sealed class DocumentProcessingWorker : BackgroundService
     private readonly ILogger<DocumentProcessingWorker> _logger;
     private readonly IServiceScopeFactory _scopeFactory;
 
+    private readonly IUnitOfWork _unitOfWork;
+ 
     public DocumentProcessingWorker(
         ILogger<DocumentProcessingWorker> logger,
-        IServiceScopeFactory scopeFactory)
+        IServiceScopeFactory scopeFactory,
+        IUnitOfWork unitOfWork)
     {
         _logger = logger;
         _scopeFactory = scopeFactory;
+        _unitOfWork = unitOfWork;
     }
 
     protected override async Task ExecuteAsync(
@@ -35,7 +40,8 @@ public sealed class DocumentProcessingWorker : BackgroundService
                 stoppingToken);
             if (job is null)
             {
-                return;
+                await Task.Delay(TimeSpan.FromSeconds(10), stoppingToken);
+                continue;
             }
 
             var document = await jobRepository.GetDocumentAsync(job.DocumentId, stoppingToken);
@@ -57,13 +63,10 @@ public sealed class DocumentProcessingWorker : BackgroundService
             }
             catch (Exception exception)
             {
-                _logger.LogError(
-                    exception,
-                    "An error occurred while checking processing jobs.");
+                job.MarkAsFailed(exception.Message);
+                document?.MarkAsFailed();
 
-                    job.MarkAsFailed(exception.Message);
-                    document?.MarkAsFailed(exception.Message);
-
+                await _unitOfWork.SaveChangesAsync(stoppingToken);
             }
 
             await Task.Delay(

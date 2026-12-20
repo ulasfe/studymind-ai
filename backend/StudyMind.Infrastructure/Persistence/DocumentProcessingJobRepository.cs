@@ -25,14 +25,14 @@ public class DocumentProcessingJobRepository
 
     } 
 
-    public async Task<DocumentProcessingJob?> GetDocumentAsync(
+    public async Task<Document?> GetDocumentAsync(
         Guid documentId,
         CancellationToken cancellationToken)
     {
-        return await _dbContext.DocumentProcessingJobs
+        return await _dbContext.Documents
             .AsNoTracking()
             .FirstOrDefaultAsync(
-                job => job.DocumentId == documentId,
+                document => document.Id == documentId,
                 cancellationToken);
     }
 

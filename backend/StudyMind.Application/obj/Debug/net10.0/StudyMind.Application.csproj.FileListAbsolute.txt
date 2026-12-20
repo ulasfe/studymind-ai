@@ -1,0 +1,15 @@
+/home/ulasfe/Documents/studymind-ai/backend/StudyMind.Application/bin/Debug/net10.0/StudyMind.Application.deps.json
+/home/ulasfe/Documents/studymind-ai/backend/StudyMind.Application/bin/Debug/net10.0/StudyMind.Application.dll
+/home/ulasfe/Documents/studymind-ai/backend/StudyMind.Application/bin/Debug/net10.0/StudyMind.Application.pdb
+/home/ulasfe/Documents/studymind-ai/backend/StudyMind.Application/obj/Debug/net10.0/StudyMind.Application.GeneratedMSBuildEditorConfig.editorconfig
+/home/ulasfe/Documents/studymind-ai/backend/StudyMind.Application/obj/Debug/net10.0/StudyMind.Application.AssemblyInfoInputs.cache
+/home/ulasfe/Documents/studymind-ai/backend/StudyMind.Application/obj/Debug/net10.0/StudyMind.Application.AssemblyInfo.cs
+/home/ulasfe/Documents/studymind-ai/backend/StudyMind.Application/obj/Debug/net10.0/StudyMind.Application.csproj.CoreCompileInputs.cache
+/home/ulasfe/Documents/studymind-ai/backend/StudyMind.Application/obj/Debug/net10.0/StudyMind.Application.dll
+/home/ulasfe/Documents/studymind-ai/backend/StudyMind.Application/obj/Debug/net10.0/refint/StudyMind.Application.dll
+/home/ulasfe/Documents/studymind-ai/backend/StudyMind.Application/obj/Debug/net10.0/StudyMind.Application.pdb
+/home/ulasfe/Documents/studymind-ai/backend/StudyMind.Application/obj/Debug/net10.0/ref/StudyMind.Application.dll
+/home/ulasfe/Documents/studymind-ai/backend/StudyMind.Application/bin/Debug/net10.0/StudyMind.Domain.dll
+/home/ulasfe/Documents/studymind-ai/backend/StudyMind.Application/bin/Debug/net10.0/StudyMind.Domain.pdb
+/home/ulasfe/Documents/studymind-ai/backend/StudyMind.Application/obj/Debug/net10.0/StudyMind.Application.csproj.AssemblyReference.cache
+/home/ulasfe/Documents/studymind-ai/backend/StudyMind.Application/obj/Debug/net10.0/StudyMin.353466DB.Up2Date
